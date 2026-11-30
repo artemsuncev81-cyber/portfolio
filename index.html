@@ -1,563 +1,344 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Портфолио — лендинги и Telegram-боты</title>
+<title>Портфолио — сайты и телеграм-боты</title>
 <style>
   :root{
-    --bg:#0a0a0f;
-    --card:#12121b;
-    --card-2:#171722;
-    --line:#242434;
-    --text:#ecedf5;
-    --muted:#8d8da3;
-    --accent:#a78bfa;
-    --accent-2:#f472b6;
-    --radius:20px;
+    --paper:#f2efe8;
+    --ink:#15130f;
+    --muted:#6f6a60;
+    --accent:#d8432b;
+    --line:rgba(21,19,15,.16);
+    --mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --serif:"Times New Roman",Georgia,serif;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
-    line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:var(--paper);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
   }
-  .container{width:min(1160px,92%);margin:0 auto}
+  a{color:inherit}
+  .wrap{width:min(1200px,92%);margin:0 auto}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
 
-  /* ---------- NAV ---------- */
-  .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
-    background:rgba(10,10,15,.72);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;color:var(--text)}
-  .logo b{background:linear-gradient(90deg,var(--accent),var(--accent-2));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
-  .nav-links a{color:inherit;text-decoration:none;transition:.2s}
-  .nav-links a:hover{color:var(--text)}
-  @media(max-width:760px){.nav-links{display:none}}
+  /* ---------- top bar ---------- */
+  .top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:10}
+  .top-in{display:flex;justify-content:space-between;align-items:center;height:56px;gap:16px}
+  .brand{font-weight:700;letter-spacing:-.01em}
+  .top-right{display:flex;align-items:center;gap:22px}
+  .dot{display:inline-block;width:7px;height:7px;background:var(--accent);
+    border-radius:50%;margin-right:8px;vertical-align:1px}
+  .tg{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;transition:.15s}
+  .tg:hover{color:var(--accent);border-color:var(--accent)}
+  @media(max-width:700px){.status{display:none}}
 
-  /* ---------- BUTTONS ---------- */
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;
-    font-weight:600;font-size:15px;text-decoration:none;transition:.25s;
-    border:1px solid transparent;cursor:pointer;font-family:inherit}
-  .btn-sm{padding:10px 18px;font-size:14px;border-radius:11px}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a0a0f;
-    box-shadow:0 12px 30px -12px rgba(167,139,250,.65)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(167,139,250,.8)}
-  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
-  .btn-ghost:hover{background:rgba(255,255,255,.09)}
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(56px,10vw,124px) 0 clamp(44px,6vw,76px);border-bottom:1px solid var(--line)}
+  .hero .kicker{display:block;color:var(--muted);margin-bottom:30px}
+  .hero h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(38px,7.4vw,96px);line-height:.97;letter-spacing:-.035em;
+    max-width:16ch;
+  }
+  .hero h1 i{font-style:italic;color:var(--accent)}
+  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;
+    gap:44px;margin-top:48px;flex-wrap:wrap}
+  .hero p{max-width:42ch;font-size:17px;color:#332f28}
+  .hero-links{display:flex;gap:26px;flex-wrap:wrap}
+  .link{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;font-weight:500;transition:.15s}
+  .link:hover{color:var(--accent);border-color:var(--accent)}
+  .link.arrow::after{content:" ↗"}
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;padding:100px 0 70px;overflow:hidden}
-  .hero::before{content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);
-    width:900px;height:540px;pointer-events:none;
-    background:radial-gradient(closest-side,rgba(167,139,250,.22),transparent 70%)}
-  .hero::after{content:"";position:absolute;top:60px;right:-200px;width:520px;height:420px;
-    pointer-events:none;
-    background:radial-gradient(closest-side,rgba(244,114,182,.14),transparent 70%)}
-  .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;
-    border:1px solid var(--line);background:rgba(255,255,255,.03);
-    font-size:13px;color:var(--muted)}
-  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;
-    box-shadow:0 0 12px #4ade80;animation:pulse 2s infinite}
-  @keyframes pulse{50%{opacity:.35}}
-  h1{font-size:clamp(34px,5.4vw,60px);line-height:1.07;letter-spacing:-.035em;
-    font-weight:800;margin:24px 0 20px;max-width:860px;position:relative}
-  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:18px;max-width:580px;margin-bottom:34px;position:relative}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;position:relative}
+  /* ---------- sections ---------- */
+  .sec{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;
+    gap:24px;margin-bottom:clamp(28px,4vw,46px);flex-wrap:wrap}
+  .sec-head h2{font-family:var(--serif);font-weight:400;
+    font-size:clamp(26px,4vw,44px);letter-spacing:-.02em}
+  .sec-head .mono{color:var(--muted)}
 
-  /* ---------- STATS ---------- */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px;position:relative}
-  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
-  .stat b{display:block;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;
-    background:linear-gradient(135deg,#fff,#a9a9c4);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .stat span{font-size:13px;color:var(--muted)}
+  /* ---------- featured ---------- */
+  .featured{display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    background:var(--line);border:1px solid var(--line)}
+  @media(max-width:760px){.featured{grid-template-columns:1fr}}
+  .feat{padding:clamp(22px,3vw,38px);min-height:360px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    text-decoration:none}
+  .feat .mono{opacity:.72}
+  .feat h3{font-family:var(--serif);font-weight:400;
+    font-size:clamp(32px,4.6vw,56px);line-height:.98;letter-spacing:-.03em;margin-bottom:14px}
+  .feat p{font-size:14px;max-width:34ch;opacity:.88}
+  .feat .go{margin-top:24px;font-size:13px;font-weight:600;letter-spacing:.02em}
+  .feat:hover .go{text-decoration:underline}
+  .feat.a{background:var(--accent);color:#1c0d08}
+  .feat.b{background:var(--ink);color:var(--paper)}
+  .feat.b p{opacity:.72}
 
-  /* ---------- SECTIONS ---------- */
-  section{padding:90px 0;scroll-margin-top:80px}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
-    margin-bottom:34px;flex-wrap:wrap}
-  .sec-head h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.025em;line-height:1.15}
-  .sec-head p{color:var(--muted);max-width:440px;font-size:15px}
+  /* ---------- index ---------- */
+  .index{border-top:1px solid var(--ink)}
+  .row{
+    display:grid;grid-template-columns:48px minmax(150px,1fr) 1.7fr 96px 24px;
+    gap:20px;align-items:center;
+    padding:17px 6px;border-bottom:1px solid var(--line);
+    text-decoration:none;transition:background .12s,color .12s;
+  }
+  .row:hover{background:var(--ink);color:var(--paper)}
+  .row .num,.row .type{color:var(--muted);font-family:var(--mono);
+    font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  .row:hover .num{color:rgba(242,239,232,.55)}
+  .row .type{color:var(--accent)}
+  .row h4{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+  .row h4::before{content:"";display:inline-block;width:7px;height:7px;
+    background:var(--c,var(--accent));margin-right:10px;vertical-align:1px}
+  .row .desc{font-size:14px;color:#4a453c}
+  .row:hover .desc{color:rgba(242,239,232,.7)}
+  .row .arrow{text-align:right;font-size:15px;opacity:.35;transition:.15s}
+  .row:hover .arrow{opacity:1;transform:translateX(3px)}
 
-  /* ---------- FILTERS ---------- */
-  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-  .filter{padding:9px 20px;border-radius:999px;border:1px solid var(--line);
-    background:transparent;color:var(--muted);font-size:14px;cursor:pointer;
-    transition:.2s;font-family:inherit}
-  .filter:hover{color:var(--text);border-color:#3a3a55}
-  .filter.active{background:var(--text);color:#0a0a0f;border-color:var(--text);font-weight:600}
+  @media(max-width:820px){
+    .row{grid-template-columns:32px 1fr 20px;column-gap:12px;row-gap:5px;
+      padding:14px 4px;
+      grid-template-areas:"n t a" "n d a"}
+    .row .num{grid-area:n}
+    .row h4{grid-area:t}
+    .row .desc{grid-area:d;font-size:13px}
+    .row .type{display:none}
+    .row .arrow{grid-area:a}
+  }
 
-  /* ---------- GRID ---------- */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  /* ---------- approach ---------- */
+  .steps{border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:48px 1fr 1.3fr;gap:26px;
+    padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+  .step .mono{color:var(--accent);padding-top:3px}
+  .step h4{font-size:17px;font-weight:600}
+  .step p{color:#4a453c;font-size:15px;max-width:52ch}
+  @media(max-width:720px){
+    .step{grid-template-columns:34px 1fr;column-gap:14px;row-gap:6px}
+    .step p{grid-column:2}
+  }
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
-  .card:hover{transform:translateY(-6px);
-    border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
-    box-shadow:0 28px 60px -30px rgba(0,0,0,.95)}
-  .card.hide{display:none}
+  /* ---------- contact ---------- */
+  .contact{padding:clamp(64px,10vw,120px) 0}
+  .contact .kicker{display:block;color:var(--muted);margin-bottom:24px}
+  .contact a.big{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(30px,6vw,66px);line-height:1.04;letter-spacing:-.03em;
+    text-decoration:none;border-bottom:2px solid var(--ink);
+    display:inline-block;padding-bottom:8px;transition:.15s;
+  }
+  .contact a.big:hover{color:var(--accent);border-color:var(--accent)}
+  .contact p{max-width:44ch;margin-top:28px;color:#4a453c;font-size:16px}
 
-  /* ---------- MOCK AREA ---------- */
-  .mock{height:260px;padding:22px;display:flex;align-items:center;justify-content:center;
-    position:relative;overflow:hidden;border-bottom:1px solid var(--line);
-    background:
-      radial-gradient(120% 90% at 50% 0%, color-mix(in srgb,var(--accent) 17%,transparent), transparent 70%),
-      var(--card-2)}
-
-  /* browser mock */
-  .bw{width:100%;max-width:300px;border-radius:12px;background:#0d0d15;
-    border:1px solid #2a2a3d;overflow:hidden;box-shadow:0 24px 40px -22px #000}
-  .bw-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;
-    background:#14141f;border-bottom:1px solid #22222f}
-  .bw-bar i{width:7px;height:7px;border-radius:50%;background:#33334a}
-  .bw-bar i:nth-child(1){background:#ff5f57}
-  .bw-bar i:nth-child(2){background:#febc2e}
-  .bw-bar i:nth-child(3){background:#28c840}
-  .bw-url{margin-left:8px;flex:1;height:14px;border-radius:4px;background:#1d1d2b;
-    font-size:8px;color:#5b5b78;display:flex;align-items:center;padding:0 7px;
-    white-space:nowrap;overflow:hidden}
-  .bw-body{padding:12px;display:flex;flex-direction:column;gap:8px}
-
-  /* phone mock */
-  .ph{width:140px;height:212px;border-radius:24px;border:1px solid #2a2a3d;
-    background:#0d0d15;padding:9px;position:relative;display:flex;flex-direction:column;
-    box-shadow:0 24px 40px -22px #000}
-  .ph::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
-    width:36px;height:4px;border-radius:3px;background:#22222f}
-  .ph-screen{margin-top:12px;flex:1;display:flex;flex-direction:column;gap:5px;overflow:hidden}
-  .ph-head{display:flex;align-items:center;justify-content:space-between;
-    font-size:8px;font-weight:700;color:#c9c9dd;padding-bottom:5px;
-    border-bottom:1px solid #1e1e2c}
-  .ph-head span{font-size:6.5px;color:var(--accent);font-weight:700;
-    border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
-    padding:1px 4px;border-radius:4px}
-
-  /* skeleton utilities */
-  .ln{height:7px;border-radius:4px;background:#26263a}
-  .w20{width:20%}.w30{width:30%}.w40{width:40%}.w50{width:50%}
-  .w60{width:60%}.w70{width:70%}.w80{width:80%}.w100{width:100%}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .pill{height:16px;width:66px;border-radius:6px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2))}
-  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .tiles i{height:36px;border-radius:6px;background:#1c1c2b;border:1px solid #262638}
-
-  /* chat & app elements */
-  .bub{max-width:88%;padding:5px 8px;border-radius:9px;font-size:7.5px;line-height:1.4;
-    color:#d6d6e6}
-  .bub.l{background:#1c1c2b;border-bottom-left-radius:2px;align-self:flex-start}
-  .bub.r{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a0a0f;
-    font-weight:600;align-self:flex-end;border-bottom-right-radius:2px}
-  .svc{display:flex;align-items:center;justify-content:space-between;gap:6px;
-    font-size:7.5px;padding:6px 8px;border-radius:7px;background:#171724;
-    color:#b8b8cc;border:1px solid #202030}
-  .svc b{font-size:7.5px;color:var(--text);white-space:nowrap}
-  .svc.on{border-color:color-mix(in srgb,var(--accent) 60%,transparent);
-    background:color-mix(in srgb,var(--accent) 13%,#171724)}
-  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-  .slots i{font-style:normal;font-size:7px;text-align:center;padding:5px 0;
-    border-radius:5px;background:#171724;color:#8b8ba3;border:1px solid #202030}
-  .slots i.on{background:color-mix(in srgb,var(--accent) 22%,#171724);
-    color:var(--text);border-color:var(--accent)}
-
-  /* ---------- CARD BODY ---------- */
-  .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .card-tags{display:flex;gap:6px;flex-wrap:wrap}
-  .card-tags span{font-size:11px;padding:4px 10px;border-radius:999px;
-    background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
-  .card-tags span:first-child{color:var(--accent);
-    background:color-mix(in srgb,var(--accent) 11%,transparent);
-    border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
-  .card h3{font-size:18px;letter-spacing:-.015em}
-  .card p{font-size:13.5px;color:var(--muted);flex:1}
-  .card-result{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
-    color:#4ade80;padding-top:12px;border-top:1px dashed var(--line)}
-  .card-result::before{content:"";width:6px;height:6px;border-radius:50%;
-    background:#4ade80;box-shadow:0 0 10px #4ade80;flex:none}
-
-  /* ---------- PROCESS ---------- */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:540px){.steps{grid-template-columns:1fr}}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px;
-    transition:.25s}
-  .step:hover{border-color:#34345a;transform:translateY(-3px)}
-  .step b{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-  .step h4{font-size:16px;margin-bottom:8px}
-  .step p{font-size:13px;color:var(--muted)}
-
-  /* ---------- CTA ---------- */
-  .cta-box{position:relative;overflow:hidden;text-align:center;
-    border-radius:28px;padding:clamp(32px,6vw,66px);
-    border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));
-    background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(244,114,182,.09))}
-  .cta-box::before{content:"";position:absolute;top:-140px;left:50%;transform:translateX(-50%);
-    width:600px;height:320px;
-    background:radial-gradient(closest-side,rgba(167,139,250,.28),transparent 70%)}
-  .cta-box h2{font-size:clamp(26px,4vw,42px);letter-spacing:-.025em;margin-bottom:14px;
-    position:relative}
-  .cta-box p{color:var(--muted);max-width:520px;margin:0 auto 30px;position:relative}
-  .cta-box .hero-actions{justify-content:center}
-
-  /* ---------- FOOTER ---------- */
-  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px}
-  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .foot-in a{color:var(--accent);text-decoration:none;font-weight:600}
-
-  /* ---------- REVEAL ---------- */
-  .reveal{opacity:0;transform:translateY(26px);
-    transition:opacity .65s ease,transform .65s ease}
-  .reveal.in{opacity:1;transform:none}
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:22px 0}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    color:var(--muted);font-family:var(--mono);font-size:12px;
+    letter-spacing:.05em;text-transform:uppercase}
+  .foot a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot a:hover{color:var(--accent);border-color:var(--accent)}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<header class="nav">
-  <div class="container nav-in">
-    <a class="logo" href="#top">портфолио<b>.</b></a>
-    <nav class="nav-links">
-      <a href="#works">Работы</a>
-      <a href="#process">Процесс</a>
-      <a href="#contact">Контакты</a>
-    </nav>
-    <a class="btn btn-primary btn-sm" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">Обсудить проект</a>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">sunchinacargo</div>
+    <div class="top-right">
+      <span class="mono status"><span class="dot"></span>свободен для проектов</span>
+      <a class="tg mono" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">telegram ↗</a>
+    </div>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="container">
-    <div class="badge reveal">Открыт для новых проектов</div>
-    <h1 class="reveal" style="transition-delay:.08s">Делаю <em>лендинги</em> и <em>Telegram-ботов</em>, которые приносят заявки</h1>
-    <p class="reveal" style="transition-delay:.16s">Запись, трекинг посылок, заявки и предзаказы — в одном месте. Без «сайтов ради сайтов»: каждый экран работает на результат.</p>
-    <div class="hero-actions reveal" style="transition-delay:.24s">
-      <a class="btn btn-primary" href="#works">Смотреть работы</a>
-      <a class="btn btn-ghost" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">Написать в Telegram</a>
-    </div>
+<main>
 
-    <div class="stats reveal" style="transition-delay:.32s">
-      <div class="stat"><b>10+</b><span>проектов в портфолио</span></div>
-      <div class="stat"><b>4–7</b><span>дней на запуск</span></div>
-      <div class="stat"><b>×2</b><span>средний рост заявок</span></div>
-      <div class="stat"><b>24/7</b><span>приём заявок</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="works">
-  <div class="container">
-    <div class="sec-head reveal">
-      <h2>Избранные работы</h2>
-      <p>Лендинги и Telegram-боты для карго и доставки, салонов, клиник и сервисов. Каждый проект — под конкретную задачу.</p>
-    </div>
-
-    <div class="filters reveal">
-      <button class="filter active" data-filter="all">Все</button>
-      <button class="filter" data-filter="landing">Лендинги</button>
-      <button class="filter" data-filter="bot">Telegram-боты</button>
-    </div>
-
-    <div class="grid">
-
-      <!-- 1. Aurora Nails -->
-      <article class="card reveal" data-type="bot" style="--accent:#a78bfa;--accent-2:#f472b6">
-        <div class="mock">
-          <div class="ph">
-            <div class="ph-screen">
-              <div class="ph-head">Aurora Nails <span>бот</span></div>
-              <div class="bub l">Выберите услугу 👇</div>
-              <div class="svc on"><span>Маникюр + гель</span><b>60 BYN</b></div>
-              <div class="svc"><span>Педикюр</span><b>75 BYN</b></div>
-              <div class="svc"><span>Наращивание</span><b>120 BYN</b></div>
-              <div class="bub r">Записаться</div>
-            </div>
-          </div>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker mono">Портфолио / 2025</span>
+      <h1>Сайты и <i>телеграм</i>-боты, которые делают работу, а не украшают витрину</h1>
+      <div class="hero-row">
+        <p>Лендинг, запись, трекинг посылок, расчёт доставки. Собираю так, чтобы клиент оставлял заявку, а не просто листал.</p>
+        <div class="hero-links">
+          <a class="link" href="#work">Работы</a>
+          <a class="link arrow" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">Написать</a>
         </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Telegram Mini App</span><span>Салон маникюра</span></div>
-          <h3>Aurora Nails</h3>
-          <p>Запись за 3 тапа: услуга → мастер → время. Заявка сразу падает администратору в чат, клиенту приходит подтверждение.</p>
-          <div class="card-result">−70% звонков администратору</div>
-        </div>
-      </article>
-
-      <!-- 2. CargoLine (заменён) -->
-      <article class="card reveal" data-type="landing" style="--accent:#f59e0b;--accent-2:#f97316">
-        <div class="mock">
-          <div class="bw">
-            <div class="bw-bar"><i></i><i></i><i></i><div class="bw-url">cargoline.by</div></div>
-            <div class="bw-body">
-              <div class="row"><div class="ln w30"></div><div class="ln w30"></div></div>
-              <div class="ln w80" style="height:11px;margin-top:2px"></div>
-              <div class="ln w60" style="height:11px"></div>
-              <div class="ln w70" style="height:5px;margin-top:2px"></div>
-              <div class="pill" style="margin-top:4px"></div>
-              <div class="tiles" style="margin-top:2px"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Лендинг</span><span>Карго / доставка</span></div>
-          <h3>CargoLine</h3>
-          <p>Лендинг для карго-компании: тарифы, сроки, направления и калькулятор стоимости. Заявки — в Telegram и на почту.</p>
-          <div class="card-result">+58% обращений с рекламы</div>
-        </div>
-      </article>
-
-      <!-- 3. Calm Massage -->
-      <article class="card reveal" data-type="bot" style="--accent:#34d399;--accent-2:#22d3ee">
-        <div class="mock">
-          <div class="ph">
-            <div class="ph-screen">
-              <div class="ph-head">Calm Massage <span>бот</span></div>
-              <div class="bub r">Хочу на массаж спины</div>
-              <div class="bub l">Отлично! На какой день?</div>
-              <div class="slots"><i>Пн</i><i class="on">Вт</i><i>Ср</i><i>Чт</i><i>Пт</i><i>Сб</i></div>
-              <div class="bub l">Свободно: 12:00, 15:30, 18:00</div>
-              <div class="bub r">15:30 ✅</div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Telegram-бот</span><span>Массажная студия</span></div>
-          <h3>Calm Massage</h3>
-          <p>Бот-записыватель: выбор сеанса и длительности, свободные окна и напоминание за день до визита.</p>
-          <div class="card-result">0 пропущенных заявок</div>
-        </div>
-      </article>
-
-      <!-- 4. White Dental -->
-      <article class="card reveal" data-type="landing" style="--accent:#38bdf8;--accent-2:#818cf8">
-        <div class="mock">
-          <div class="bw">
-            <div class="bw-bar"><i></i><i></i><i></i><div class="bw-url">whitedental.by</div></div>
-            <div class="bw-body" style="align-items:center;text-align:center">
-              <div class="ln w40" style="height:5px"></div>
-              <div class="ln w80" style="height:11px;margin-top:6px"></div>
-              <div class="ln w60" style="height:11px"></div>
-              <div class="ln w70" style="height:4px;margin-top:4px"></div>
-              <div class="pill" style="margin:8px 0"></div>
-              <div class="tiles" style="width:100%"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Лендинг</span><span>Стоматология</span></div>
-          <h3>White Dental</h3>
-          <p>Страница с услугами, врачами и записью на консультацию. Понятные цены и доверие с первого экрана.</p>
-          <div class="card-result">3,2% конверсия в заявку</div>
-        </div>
-      </article>
-
-      <!-- 5. Roast Coffee -->
-      <article class="card reveal" data-type="landing" style="--accent:#fb923c;--accent-2:#fbbf24">
-        <div class="mock">
-          <div class="bw">
-            <div class="bw-bar"><i></i><i></i><i></i><div class="bw-url">roast.coffee</div></div>
-            <div class="bw-body">
-              <div class="row"><div class="ln w30"></div><div class="ln w20"></div></div>
-              <div class="ln w60" style="height:10px;margin-top:4px"></div>
-              <div class="tiles" style="grid-template-columns:repeat(2,1fr);margin-top:4px">
-                <i style="height:42px"></i><i style="height:42px"></i>
-                <i style="height:42px"></i><i style="height:42px"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Лендинг + предзаказ</span><span>Кофейня</span></div>
-          <h3>Roast Coffee</h3>
-          <p>Сайт с меню и предзаказом: гость собирает заказ и забирает кофе без очереди по пути на работу.</p>
-          <div class="card-result">120 предзаказов в неделю</div>
-        </div>
-      </article>
-
-      <!-- 6. TrackPro (заменён) -->
-      <article class="card reveal" data-type="bot" style="--accent:#22d3ee;--accent-2:#60a5fa">
-        <div class="mock">
-          <div class="ph">
-            <div class="ph-screen">
-              <div class="ph-head">TrackPro <span>бот</span></div>
-              <div class="bub r">Где моя посылка?</div>
-              <div class="bub l">Заказ #4821: в пути 🚚</div>
-              <div class="svc"><span>Минск</span><b>в пути</b></div>
-              <div class="svc on"><span>Доставка</span><b>завтра</b></div>
-              <div class="bub l">Пришлю уведомление, когда курьер будет у вас.</div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Telegram-бот</span><span>Карго / трекинг</span></div>
-          <h3>TrackPro</h3>
-          <p>Бот-трекер: клиент вводит номер посылки и видит статус в реальном времени. Push-уведомления на каждом этапе.</p>
-          <div class="card-result">−80% запросов «где посылка»</div>
-        </div>
-      </article>
-
-      <!-- 7. Lume Beauty -->
-      <article class="card reveal" data-type="bot" style="--accent:#f472b6;--accent-2:#c084fc">
-        <div class="mock">
-          <div class="ph">
-            <div class="ph-screen">
-              <div class="ph-head">Lume <span>mini app</span></div>
-              <div class="svc on"><span>Стрижка</span><b>от 45</b></div>
-              <div class="svc"><span>Окрашивание</span><b>от 90</b></div>
-              <div class="svc"><span>Укладка</span><b>от 35</b></div>
-              <div class="bub r">Выбрать мастера →</div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Telegram Mini App</span><span>Салон красоты</span></div>
-          <h3>Lume Beauty</h3>
-          <p>Приложение внутри Telegram: каталог услуг, выбор мастера и личный кабинет с историей визитов.</p>
-          <div class="card-result">68% клиентов записываются сами</div>
-        </div>
-      </article>
-
-      <!-- 8. Foxy Lashes -->
-      <article class="card reveal" data-type="landing" style="--accent:#c084fc;--accent-2:#f0abfc">
-        <div class="mock">
-          <div class="bw">
-            <div class="bw-bar"><i></i><i></i><i></i><div class="bw-url">foxylashes.by</div></div>
-            <div class="bw-body">
-              <div class="ln w50" style="height:10px"></div>
-              <div class="ln w70" style="height:5px"></div>
-              <div class="tiles" style="grid-template-columns:repeat(4,1fr);margin-top:4px">
-                <i style="height:44px"></i><i style="height:44px"></i>
-                <i style="height:44px"></i><i style="height:44px"></i>
-              </div>
-              <div class="pill" style="margin-top:4px"></div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Лендинг</span><span>Студия ресниц</span></div>
-          <h3>Foxy Lashes</h3>
-          <p>Лёгкая страница под трафик из соцсетей: работы, отзывы и форма записи на первом экране.</p>
-          <div class="card-result">×2 заявок за месяц</div>
-        </div>
-      </article>
-
-      <!-- 9. FitPro Coach -->
-      <article class="card reveal" data-type="bot" style="--accent:#4ade80;--accent-2:#34d399">
-        <div class="mock">
-          <div class="ph">
-            <div class="ph-screen">
-              <div class="ph-head">FitPro <span>бот</span></div>
-              <div class="bub l">Привет! Тренировка в среду в 19:00?</div>
-              <div class="bub r">Да, буду 💪</div>
-              <div class="bub l">Записал. Напоминание за 2 часа.</div>
-              <div class="bub r">Оплатить</div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Telegram-бот</span><span>Фитнес-тренер</span></div>
-          <h3>FitPro Coach</h3>
-          <p>Бот с расписанием тренировок, оплатой и напоминаниями. Клиенты не теряются в переписках.</p>
-          <div class="card-result">150 клиентов в боте</div>
-        </div>
-      </article>
-
-      <!-- 10. ShipCost (заменён) -->
-      <article class="card reveal" data-type="bot" style="--accent:#a78bfa;--accent-2:#60a5fa">
-        <div class="mock">
-          <div class="ph">
-            <div class="ph-screen">
-              <div class="ph-head">ShipCost <span>бот</span></div>
-              <div class="bub r">Сколько стоит 12 кг в Москву?</div>
-              <div class="bub l">Примерно 95 BYN, 3–5 дней 🚚</div>
-              <div class="svc on"><span>Минск → Москва</span><b>95 BYN</b></div>
-              <div class="svc"><span>Минск → СПб</span><b>110 BYN</b></div>
-              <div class="bub r">Оформить заявку</div>
-            </div>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="card-tags"><span>Telegram-бот</span><span>Карго / расчёт</span></div>
-          <h3>ShipCost</h3>
-          <p>Бот-калькулятор доставки: клиент вводит вес и город — получает цену и сроки, оставляет заявку одним касанием.</p>
-          <div class="card-result">×3 заявок без менеджера</div>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process">
-  <div class="container">
-    <div class="sec-head reveal">
-      <h2>Как проходит работа</h2>
-      <p>Четыре шага от брифа до запуска. Обычно занимает от 4 до 7 дней.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><b>Шаг 01</b><h4>Бриф</h4><p>15 минут: обсуждаем задачу, клиентов и что должно происходить с заявкой.</p></div>
-      <div class="step reveal" style="transition-delay:.08s"><b>Шаг 02</b><h4>Прототип</h4><p>Структура экранов и сценарий записи. Согласуем всё до дизайна.</p></div>
-      <div class="step reveal" style="transition-delay:.16s"><b>Шаг 03</b><h4>Дизайн и сборка</h4><p>Собираю лендинг или бота и подключаю заявки в Telegram.</p></div>
-      <div class="step reveal" style="transition-delay:.24s"><b>Шаг 04</b><h4>Запуск</h4><p>Тестируем, публикуем и показываю, как всем пользоваться.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section id="contact">
-  <div class="container">
-    <div class="cta-box reveal">
-      <h2>Обсудим ваш проект?</h2>
-      <p>Расскажите про бизнес — карго, доставка, салон или сервис — предложу формат: лендинг, Telegram-бот или всё сразу. Отвечаю в течение дня.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn btn-ghost" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">@sunchinacargo</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Из недавнего</h2>
+        <span class="mono">01 — избранное</span>
+      </div>
+      <div class="featured">
+        <a class="feat a" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="mono">Лендинг — карго</span>
+          <div>
+            <h3>CargoLine</h3>
+            <p>Тарифы, сроки, направления и расчёт стоимости. Заявка уходит сразу в Telegram, без посредников.</p>
+            <div class="go">cargoline.by ↗</div>
+          </div>
+        </a>
+        <a class="feat b" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="mono">Бот — трекинг</span>
+          <div>
+            <h3>TrackPro</h3>
+            <p>Клиент вводит номер и видит статус. Уведомления на каждом этапе — звонков в поддержку почти нет.</p>
+            <div class="go">@trackpro_bot ↗</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Все работы</h2>
+        <span class="mono">02 — 10 проектов</span>
+      </div>
+
+      <div class="index">
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">01</span>
+          <h4 style="--c:#d8432b">CargoLine</h4>
+          <span class="desc">лендинг карго-компании с калькулятором стоимости</span>
+          <span class="type">лендинг</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">02</span>
+          <h4 style="--c:#1f6feb">TrackPro</h4>
+          <span class="desc">бот-трекер посылок со статусами и push-уведомлениями</span>
+          <span class="type">бот</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">03</span>
+          <h4 style="--c:#1f6feb">ShipCost</h4>
+          <span class="desc">бот-калькулятор доставки: вес, город, цена, заявка</span>
+          <span class="type">бот</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">04</span>
+          <h4 style="--c:#8a6bd1">Aurora Nails</h4>
+          <span class="desc">запись в салон маникюра за три нажатия</span>
+          <span class="type">mini app</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">05</span>
+          <h4 style="--c:#1f6feb">White Dental</h4>
+          <span class="desc">страница клиники с услугами, врачами и записью</span>
+          <span class="type">лендинг</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">06</span>
+          <h4 style="--c:#1f6feb">Calm Massage</h4>
+          <span class="desc">запись на сеанс и напоминание за день до визита</span>
+          <span class="type">бот</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">07</span>
+          <h4 style="--c:#8a6bd1">Lume Beauty</h4>
+          <span class="desc">каталог услуг и выбор мастера внутри телеграма</span>
+          <span class="type">mini app</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">08</span>
+          <h4 style="--c:#1f6feb">Roast Coffee</h4>
+          <span class="desc">меню и предзаказ, чтобы забирать кофе без очереди</span>
+          <span class="type">лендинг</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">09</span>
+          <h4 style="--c:#1f6feb">FitPro</h4>
+          <span class="desc">расписание тренировок, оплата и напоминания</span>
+          <span class="type">бот</span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="row" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">
+          <span class="num">10</span>
+          <h4 style="--c:#1f6feb">Foxy Lashes</h4>
+          <span class="desc">страница под трафик из соцсетей: работы, отзывы, запись</span>
+          <span class="type">лендинг</span>
+          <span class="arrow">↗</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Как я работаю</h2>
+        <span class="mono">03 — от брифа до запуска</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="mono">01</span>
+          <h4>Бриф</h4>
+          <p>Пятнадцать минут разговора. Что за бизнес, кто клиент, что должно происходить с заявкой после отправки.</p>
+        </div>
+        <div class="step">
+          <span class="mono">02</span>
+          <h4>Прототип</h4>
+          <p>Структура экранов и сценарий записи на бумаге. Согласуем до того, как что-то начнёт выглядеть красиво.</p>
+        </div>
+        <div class="step">
+          <span class="mono">03</span>
+          <h4>Сборка</h4>
+          <p>Собираю лендинг или бота, подключаю заявки в Telegram. Обычно 4–7 дней от старта.</p>
+        </div>
+        <div class="step">
+          <span class="mono">04</span>
+          <h4>Запуск</h4>
+          <p>Тестирую на телефоне, публикую, показываю как пользоваться. Правки по мелочи — без счёта.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="kicker mono">Связаться</span>
+      <a class="big" href="https://t.me/sunchinacargo" target="_blank" rel="noopener">@sunchinacargo ↗</a>
+      <p>Расскажите задачу — предложу формат. Отвечаю в течение дня, беру не всё.</p>
+    </div>
+  </section>
+
+</main>
+
 <footer>
-  <div class="container foot-in">
-    <span>© 2025 · Портфолио</span>
-    <a href="https://t.me/sunchinacargo" target="_blank" rel="noopener">@sunchinacargo</a>
+  <div class="wrap foot">
+    <span>© 2025 — сайты и телеграм-боты</span>
+    <a href="https://t.me/sunchinacargo" target="_blank" rel="noopener">telegram</a>
   </div>
 </footer>
 
-<script>
-  // Появление элементов
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // Фильтр проектов
-  document.querySelectorAll('.filter').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-      document.querySelectorAll('.card').forEach(c => {
-        const show = f === 'all' || c.dataset.type === f;
-        c.classList.toggle('hide', !show);
-        if (show) {
-          c.classList.remove('in');
-          requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in')));
-        }
-      });
-    });
-  });
-</script>
 </body>
 </html>
